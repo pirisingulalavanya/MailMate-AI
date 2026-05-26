@@ -16,8 +16,7 @@ if not DATABASE_URL:
 # --- THE DEFINITIVE FIX: Disable statement caching for the asyncpg driver ---
 # This prevents all caching errors when tables are frequently dropped and recreated.
 engine = create_async_engine(
-    DATABASE_URL, 
-    connect_args={"statement_cache_size": 0}
+    DATABASE_URL
 )
 # -------------------------------------------------------------------------
 
